@@ -152,6 +152,8 @@ Example of sent request (with filled data) could look like following:
 
   phoneNumber: "+421 987 654 321";
   email: "doe15@uniba.sk";
+
+  hasProtectiveItems: "true";
 }
 ```
 Response when all the data are correct (we check for validity also in the backend), we send back the following response:
