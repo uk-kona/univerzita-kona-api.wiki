@@ -94,26 +94,26 @@ No error should be thrown when calling this endpoint.
 This endpoint should be called whenever the user fills out the `help-with-activity` form. Request sent to backend will have the following structure:
 ```python
 {
-  "name_surname": string;
-  "birth_date": string;
-  "faculty": Faculty;
+  "name_surname": str
+  "birth_date": str
+  "faculty": Faculty
 
-  "permanent_street_address": string;
-  "permanent_zip_code": string;
-  "permanent_city": string;
-  "permanent_country": string;
+  "permanent_street_address": str
+  "permanent_zip_code": str
+  "permanent_city": str
+  "permanent_country": str
 
-  "activity_city": string;
-  "activity_country": string;
+  "activity_city": str
+  "activity_country": str
 
-  "skills": Skill[];
-  "ready_to_help_start_date": string;
-  "ready_to_help_end_date": string;
+  "skills": Skill[]
+  "ready_to_help_start_date": str
+  "ready_to_help_end_date": str
 
-  "phone_number": string;
-  "email": string;
+  "phone_number": str
+  "email": str
 
-  "has_protective_items": boolean;
+  "has_protective_items": boolean
 }
 ```
 where both `Faculty` and `Skill` types are specified above in [/faculties](#faculties) and [/skills](#skills) endpoints.
@@ -169,14 +169,14 @@ TODO Add error resposnes
 This endpoint should be called whenever the user fills out the `need-help` form. Request sent to backend will have the following structure:
 ```python
 {
-  "name_surname": string;
-  "email": string;
-  "phone_number": string;
-  "residential_street_address": string;
-  "residential_zip_code": string;
-  "residential_city": string;
-  "residential_country": string;
-  "help_activity": Activity;
+  "name_surname": str
+  "email": str
+  "phone_number": str
+  "residential_street_address": str
+  "residential_zip_code": str
+  "residential_city": str
+  "residential_country": str
+  "help_activity": Activity
 }
 ```
 where both `Activity` type is specified above in [/activities](#activities) endpoint.
