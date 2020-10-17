@@ -94,66 +94,66 @@ No error should be thrown when calling this endpoint.
 This endpoint should be called whenever the user fills out the `help-with-activity` form. Request sent to backend will have the following structure:
 ```python
 {
-  nameSurname: string;
-  birthDate: string;
-  faculty: Faculty;
+  "name_surname": string;
+  "birth_date": string;
+  "faculty": Faculty;
 
-  permanentStreetAddress: string;
-  permanentZipCode: string;
-  permanentCity: string;
-  permanentCountry: string;
+  "permanent_street_address": string;
+  "permanent_zip_code": string;
+  "permanent_city": string;
+  "permanent_country": string;
 
-  activityCity: string;
-  activityCountry: string;
+  "activity_city": string;
+  "activity_country": string;
 
-  skills: Skill[];
-  readyToHelpStartDate: string;
-  readyToHelpEndDate: string;
+  "skills": Skill[];
+  "ready_to_help_start_date": string;
+  "ready_to_help_end_date": string;
 
-  phoneNumber: string;
-  email: string;
+  "phone_number": string;
+  "email": string;
 
-  hasProtectiveItems: boolean;
+  "has_protective_items": boolean;
 }
 ```
 where both `Faculty` and `Skill` types are specified above in [/faculties](#faculties) and [/skills](#skills) endpoints.
 
 Example of sent request (with filled data) could look like following:
-```python
+```json
 {
-  nameSurname: "Jane Doe";
-  birthDate: "1986-09-01";
-  faculty: {
-    attributeId: 1,
-    id: 1,
-    value: "Lekárska fakulta (LF UK)"
+  "name_surname": "Jane Doe";
+  "birth_date": "1986-09-01";
+  "faculty": {
+    "attribute_id": 1,
+    "id": 1,
+    "value": "Lekárska fakulta (LF UK)"
   };
 
-  permanentStreetAddress: "Hlavná 14";
-  permanentZipCode: "81001";
-  permanentCity: "Bratislava";
-  permanentCountry: "Slovensko";
+  "permanent_street_address": "Hlavná 14";
+  "permanent_zip_code": "81001";
+  "permanent_city": "Bratislava";
+  "permanent_country": "Slovensko";
 
-  activityCity: "Námestovo";
-  activityCountry: "Slovensko";
+  "activity_city": "Námestovo";
+  "activity_country": "Slovensko";
 
-  skills: [
+  "skills": [
     {
-        id: 1,
-        name: "Pedagogické vzdelanie alebo pedagogické minimum"
+        "id": 1,
+        "name": "Pedagogické vzdelanie alebo pedagogické minimum"
     },
     {
-        id: 2,
-        name: "Prebiehajúce lekárske vzdelanie"
+        "id": 2,
+        "name": "Prebiehajúce lekárske vzdelanie"
     },
   ];
-  readyToHelpStartDate: "2020-11-01";
-  readyToHelpEndDate: "2021-10-31";
+  "ready_to_help_start_date": "2020-11-01";
+  "ready_to_help_end_date": "2021-10-31";
 
-  phoneNumber: "+421 987 654 321";
-  email: "doe15@uniba.sk";
+  "phone_number": "+421 987 654 321";
+  "email": "doe15@uniba.sk";
 
-  hasProtectiveItems: "true";
+  "has_protective_items": "true";
 }
 ```
 Response when all the data are correct (we check for validity also in the backend), we send back the following response:
@@ -166,8 +166,38 @@ TODO Add error resposnes
 ```
 
 ### `/need-help`
+This endpoint should be called whenever the user fills out the `need-help` form. Request sent to backend will have the following structure:
 ```python
-TODO: Add `/need-help` endpoint description after it's implemented
+{
+  "name_surname": string;
+  "email": string;
+  "phone_number": string;
+  "residential_street_address": string;
+  "residential_zip_code": string;
+  "residential_city": string;
+  "residential_country": string;
+  "help_activity": Activity;
+}
+```
+where both `Activity` type is specified above in [/activities](#activities) endpoint.
+
+Example of sent request (with filled data) could look like following:
+
+```json
+{
+  "name_surname": "Jane Doe",
+  "email": "doe15@uniba.sk",
+  "phone_number": "+421 987 654 321",
+  "residential_street_address": "Hlavná 14",
+  "residential_zip_code": "81001",
+  "residential_city": "Bratislava",
+  "residential_country": "Slovensko",
+  "help_activity": {
+    "description": "Nejaký pekný text o šití rúšok",
+    "id": 2,
+    "name": "Šitie rúšok",
+  },
+}
 ```
 
 ### `/help-with-`
