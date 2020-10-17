@@ -199,6 +199,14 @@ Example of sent request (with filled data) could look like following:
   },
 }
 ```
+Response when all the data are correct (we check for validity also in the backend), we send back the following response:
+```python
+TODO: Add `/help-with-activity` endpoint response description after the backend logic is implemented
+```
+If the data from the frontend are not alright, backend will send back one of these responses:
+```python
+TODO Add error resposnes
+```
 
 ### `/help-with-`
 ```python
