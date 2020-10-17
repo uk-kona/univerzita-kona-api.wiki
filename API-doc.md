@@ -6,7 +6,7 @@ Currently, we expose 6 API endpoints:
 * `/skills`
 * `/want-to-help` 
 * `/need-help`
-* `/payment`
+* `/help-financially`
 
 We'll specify what each of them should return and what errors can arise when wrong data is sent to the endpoint.
 
@@ -208,7 +208,20 @@ If the data from the frontend are not alright, backend will send back one of the
 TODO Add error resposnes
 ```
 
-### `/help-with-`
+### `/help-financially`
+This endpoint should be called whenever the user fills out the `help-financially` form. Request sent to backend will have the following structure:
 ```python
-TODO: Add `/payment` endpoint description after it's implemented
+{
+  "are_special_conditions": boolean
+  "special_conditions"?: str
+}
+```
+
+Response when all the data are correct (we check for validity also in the backend), we send back the following response:
+```python
+TODO: Add `/help-with-activity` endpoint response description after the backend logic is implemented
+```
+If the data from the frontend are not alright, backend will send back one of these responses:
+```python
+TODO Add error resposnes
 ```
