@@ -121,21 +121,21 @@ where both `Faculty` and `Skill` types are specified above in [/faculties](#facu
 Example of sent request (with filled data) could look like following:
 ```json
 {
-  "name_surname": "Jane Doe";
-  "birth_date": "1986-09-01";
+  "name_surname": "Jane Doe",
+  "birth_date": "1986-09-01",
   "faculty": {
     "attribute_id": 1,
     "id": 1,
     "value": "Lekárska fakulta (LF UK)"
-  };
+  },
 
-  "permanent_street_address": "Hlavná 14";
-  "permanent_zip_code": "81001";
-  "permanent_city": "Bratislava";
-  "permanent_country": "Slovensko";
+  "permanent_street_address": "Hlavná 14",
+  "permanent_zip_code": "81001",
+  "permanent_city": "Bratislava",
+  "permanent_country": "Slovensko",
 
-  "activity_city": "Námestovo";
-  "activity_country": "Slovensko";
+  "activity_city": "Námestovo",
+  "activity_country": "Slovensko",
 
   "skills": [
     {
@@ -146,14 +146,14 @@ Example of sent request (with filled data) could look like following:
         "id": 2,
         "name": "Prebiehajúce lekárske vzdelanie"
     },
-  ];
-  "ready_to_help_start_date": "2020-11-01";
-  "ready_to_help_end_date": "2021-10-31";
+  ],
+  "ready_to_help_start_date": "2020-11-01",
+  "ready_to_help_end_date": "2021-10-31",
 
-  "phone_number": "+421 987 654 321";
-  "email": "doe15@uniba.sk";
+  "phone_number": "+421 987 654 321",
+  "email": "doe15@uniba.sk",
 
-  "has_protective_items": "true";
+  "has_protective_items": "true"
 }
 ```
 Response when all the data are correct (we check for validity also in the backend), we send back the following response:
